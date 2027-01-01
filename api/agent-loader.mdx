@@ -130,7 +130,7 @@ def load_agent_from_markdown(
 ) -> Agent
 ```
 
-`**kwargs` are `Agent` arguments that override the parsed configuration. Raises `ValueError` when the file fails to parse or the agent fails to build.
+`**kwargs` are `Agent` arguments that override the parsed configuration. Reads UTF-8 Markdown files with or without a leading BOM. Raises `ValueError` when the file fails to parse or the agent fails to build.
 
 ### load_agents_from_markdown()
 
@@ -162,7 +162,7 @@ def load_agents_from_markdown(
   Override the parsed configuration for every agent, for example `model_name="gpt-5.4"`.
 </ParamField>
 
-A file that fails to parse or build is logged and skipped. Each file needs YAML frontmatter and a non-empty body, which becomes the system prompt. The frontmatter is validated as an [`AgentConfig`](#agentconfig), so any of its fields or aliases can be set there. `name` defaults to the file name without its extension and `description` to `"Agent loaded from markdown"`; every other unset field keeps the `Agent` default.
+A file that fails to parse or build is logged and skipped. Files are read as UTF-8, with or without a leading BOM; each file needs YAML frontmatter and a non-empty body, which becomes the system prompt. The frontmatter is validated as an [`AgentConfig`](#agentconfig), so any of its fields or aliases can be set there. `name` defaults to the file name without its extension and `description` to `"Agent loaded from markdown"`; every other unset field keeps the `Agent` default.
 
 Claude Code model aliases are resolved: `model: sonnet`, `opus`, `haiku` or `fable` become `claude-sonnet-5-6`, `claude-opus-5-6`, `claude-haiku-5-5` or `claude-fable-5-2`. `model: inherit` leaves the model unset, so the `Agent` default or a `model_name` keyword applies.
 
@@ -309,7 +309,7 @@ Lower-level: parse a Markdown file without building an agent.
 def parse_markdown_file(self, file_path: str) -> AgentConfig
 ```
 
-Returns the parsed [`AgentConfig`](#agentconfig). Raises `FileNotFoundError` when the file is missing and `ValueError` when it has no frontmatter or fails validation.
+Reads UTF-8 Markdown files with or without a leading BOM and returns the parsed [`AgentConfig`](#agentconfig). Raises `FileNotFoundError` when the file is missing and `ValueError` when it has no frontmatter or fails validation.
 
 ### parse_yaml_frontmatter()
 
